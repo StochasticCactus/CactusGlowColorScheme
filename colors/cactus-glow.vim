@@ -11,7 +11,7 @@
 " Revision:    v2.0 — calm rebalance:
 "              * ~10 accent hues, each with ONE meaning (near-twins merged)
 "              * saturation softened ~20%, very little bold
-"              * green is now ONLY for function definitions (Monokai DNA);
+"              * green is now ONLY for functions (Monokai DNA);
 "                strings moved to warm straw (Monokai DNA); mint/teal folded
 "                into a single aqua used only for "meta" things
 "              * types/classes/namespaces unified in blue (Monokai DNA,
@@ -26,14 +26,15 @@
 "           storage modifiers (italic)
 "   coral   function parameters (italic)
 "   orange  things after a dot / -> / %  (members, methods)
-"   gold    function calls
+"   green   functions: calls plain, definitions bold
+"           (def foo, int foo(...), subroutine foo, call foo)
 "   straw   strings, characters
-"   green   function definitions  (def foo, int foo(...), subroutine foo)
+"   gold    UI highlights only (search, current line nr, todo)
 "   aqua    meta: preprocessor, #include, import/use, decorators, escapes
 "   blue    types, classes, namespaces, modules, self/this
 "   purple  numbers, constants, ALL_CAPS macros/constants
 "   orchid  built-in / standard-library functions and objects
-"   sand    plain variables (calm, almost neutral)
+"   cream   text and plain variables (soft Gruvbox Material cream)
 " =============================================================================
 
 hi clear
@@ -55,7 +56,7 @@ let s:bg_visual   = ["#3b3735", 237]
 let s:bg_menu     = ["#2a2826", 235]
 
 " Foregrounds (warm cream)
-let s:fg          = ["#ffe0cc", 223]
+let s:fg          = ["#d4be98", 180]   " softer than v1 (#ffe0cc)
 let s:fg_alt      = ["#c4b9a7", 250]
 let s:fg_dim      = ["#8a8070", 244]
 
@@ -67,14 +68,14 @@ let s:line_nr_cur = ["#a89c8c", 247]
 let s:pink        = ["#F0527A", 204]   " keywords, operators       (Monokai)
 let s:coral       = ["#F5A097", 217]   " parameters                (Firefly)
 let s:orange      = ["#F28B46", 208]   " members, methods          (Monokai)
-let s:gold        = ["#F7B552", 214]   " function calls            (Gruvbox/Firefly)
+let s:gold        = ["#F7B552", 214]   " UI highlights             (Gruvbox/Firefly)
 let s:straw       = ["#E5DA8F", 186]   " strings                   (Monokai)
-let s:green       = ["#9FCF5F", 149]   " function definitions      (Monokai)
+let s:green       = ["#9FCF5F", 149]   " functions                 (Monokai)
 let s:aqua        = ["#5FC9C2", 80]    " meta / preprocessor       (Gruvbox/Firefly)
 let s:blue        = ["#6FA9F0", 75]    " types, classes            (Monokai/Firefly)
 let s:purple      = ["#AE95F7", 141]   " numbers, constants        (Monokai)
 let s:orchid      = ["#E57AC8", 176]   " built-ins / std library   (Firefly)
-let s:sand        = ["#b8a888", 144]   " variables
+let s:sand        = ["#d4be98", 180]   " variables (same as text)
 let s:comment     = ["#7d7360", 243]   " comments (readable, calm)
 let s:delimiter   = ["#9a8a78", 245]   " punctuation
 
@@ -191,7 +192,7 @@ call s:hi("SpecialChar",    s:aqua,       s:n)
 
 " --- Identifiers ---
 call s:hi("Identifier",     s:sand,       s:n)
-call s:hi("Function",       s:green,      s:n)
+call s:hi("Function",       s:green,      s:n,  "bold")
 
 " --- Statements / Keywords ---
 call s:hi("Statement",      s:pink,       s:n)
@@ -228,8 +229,8 @@ call s:hi("Ignore",         s:fg_dim,     s:n)
 call s:hi("Todo",           s:bg,         s:gold,  "bold")
 
 " --- Custom roles shared by the language heuristics below ---
-call s:hi("CactusFuncDef",  s:green,      s:n)
-call s:hi("CactusFuncCall", s:gold,       s:n)
+call s:hi("CactusFuncDef",  s:green,      s:n,  "bold")
+call s:hi("CactusFuncCall", s:green,      s:n)
 call s:hi("CactusMember",   s:orange,     s:n)
 call s:hi("CactusMethod",   s:orange,     s:n)
 call s:hi("CactusUserType", s:blue,       s:n)
@@ -349,10 +350,10 @@ call s:hi("fortranIntrinsicR",     s:orchid,    s:n)
 call s:hi("fortranIntrinsicOb",    s:orchid,    s:n)
 call s:hi("fortranExtraIntrinsic", s:orchid,    s:n)
 
-" Names: subroutine/function names are definitions (green);
-" `call foo` is a call (gold); module/program names are blue (heuristic)
-call s:hi("fortranUnitName",       s:green,     s:n)
-call s:hi("fortranCalled",         s:gold,      s:n)
+" Names: subroutine/function names are definitions (green bold);
+" `call foo` is a call (green); module/program names are blue (heuristic)
+call s:hi("fortranUnitName",       s:green,     s:n,  "bold")
+call s:hi("fortranCalled",         s:green,     s:n)
 call s:hi("fortranConstructName",  s:sand,      s:n)
 hi! link fortranModuleName CactusNamespace
 hi! link fortranMember     CactusMember
@@ -404,8 +405,8 @@ hi! link pythonDefKeyword Structure
 call s:hi("pythonInclude",      s:aqua,      s:n)
 call s:hi("pythonImport",       s:aqua,      s:n)
 
-" def foo  -> green definition;  class Foo -> blue
-call s:hi("pythonFunction",     s:green,     s:n)
+" def foo  -> green bold definition;  class Foo -> blue
+call s:hi("pythonFunction",     s:green,     s:n,  "bold")
 hi! link pythonClassName CactusUserType
 hi! link pythonClass     CactusUserType
 
@@ -548,7 +549,7 @@ call s:hi("makeSpecTarget",   s:aqua,      s:n)
 call s:hi("makeComment",      s:comment,   s:n,  "italic")
 
 " --- CMake ---
-call s:hi("cmakeCommand",          s:gold,   s:n)
+call s:hi("cmakeCommand",          s:green,  s:n)
 call s:hi("cmakeKWproject",        s:pink,   s:n)
 call s:hi("cmakeKWadd_executable", s:aqua,   s:n)
 call s:hi("cmakeKWadd_library",    s:aqua,   s:n)
@@ -605,7 +606,7 @@ call s:hi("vimCommand",       s:pink,      s:n)
 call s:hi("vimLet",           s:pink,      s:n)
 call s:hi("vimVar",           s:sand,      s:n)
 call s:hi("vimFuncName",      s:orchid,    s:n)
-call s:hi("vimUserFunc",      s:gold,      s:n)
+call s:hi("vimUserFunc",      s:green,     s:n)
 call s:hi("vimFunction",      s:green,     s:n)
 call s:hi("vimString",        s:straw,     s:n)
 call s:hi("vimNumber",        s:purple,    s:n)
@@ -627,7 +628,7 @@ function! s:CactusC() abort
     " PascalCase -> user type / class (needs a lowercase letter, so
     " ALL_CAPS is excluded)
     syntax match cUserType /\<\u\w*\l\w*\>/
-    " Any word followed by ( -> call (gold)
+    " Any word followed by ( -> call (green)
     syntax match cCustomFunc /\<\h\w*\ze\s*(/
     " Arithmetic operators + - * (not "/", which would break // and /*;
     " not the - of ->)
@@ -682,7 +683,7 @@ function! s:CactusPython() abort
     syntax match pythonAllCaps /\<\u[A-Z0-9_]\+\>/
     " PascalCase -> class
     syntax match pythonUserType /\<\u\w*\l\w*\>/
-    " Plain calls foo(...) -> gold
+    " Plain calls foo(...) -> green
     syntax match pythonFuncCall /\<\h\w*\ze\s*(/
     " Attribute access obj.attr -> orange; method call obj.meth( -> orange
     " (they sit inside the base syntax's transparent pythonAttribute item)
